@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Image Gallery Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #222;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Image Gallery Grid */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .card-content h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .card-content p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Lightbox (Image badi karne ke liye) */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            background: #222;
+            color: #fff;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Meri Website</h1>
+        <p>Yahan meri behtareen tasveerein (images) hain</p>
+    </header>
+
+    <!-- Main Gallery -->
+    <div class="container">
+        <div class="gallery">
+
+            <!-- Image Card 1 -->
+            <div class="card" onclick="openLightbox('images/photo1.jpg')">
+                <img src="images/photo1.jpg" alt="Photo 1">
+                <div class="card-content">
+                    <h3>Photo 1</h3>
+                    <p>Is tasveer ki choti si detail yahan likhein.</p>
+                </div>
+            </div>
+
+            <!-- Image Card 2 -->
+            <div class="card" onclick="openLightbox('images/photo2.jpg')">
+                <img src="images/photo2.jpg" alt="Photo 2">
+                <div class="card-content">
+                    <h3>Photo 2</h3>
+                    <p>Is tasveer ki choti si detail yahan likhein.</p>
+                </div>
+            </div>
+
+            <!-- Image Card 3 -->
+            <div class="card" onclick="openLightbox('images/photo3.jpg')">
+                <img src="images/photo3.jpg" alt="Photo 3">
+                <div class="card-content">
+                    <h3>Photo 3</h3>
+                    <p>Is tasveer ki choti si detail yahan likhein.</p>
+                </div>
+            </div>
+
+            <!-- Mazeed images add karne ke liye upar wala card div copy karke paste karein -->
+
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="close-btn">&times;</span>
+        <img id="lightbox-img" src="" alt="Full View">
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2027 Meri Website. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Lightbox -->
+    <script>
+        function openLightbox(imgSrc) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = imgSrc;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+        }
+    </script>
+
+</body>
+</html>
